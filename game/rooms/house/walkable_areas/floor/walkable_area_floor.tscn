@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://don3tfhlv077d"]
+[gd_scene format=3 uid="uid://don3tfhlv077d"]
 
-[ext_resource type="Script" path="res://game/rooms/house/walkable_areas/floor/walkable_area_floor.gd" id="1_4tfpl"]
+[ext_resource type="Script" uid="uid://dktu705w1pjhd" path="res://game/rooms/house/walkable_areas/floor/walkable_area_floor.gd" id="1_4tfpl"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_nhhoh"]
 vertices = PackedVector2Array(80, -30, 147, 29, 94, 11, 90, 1, 41, 6, 47, 16, -12, 15, -13, -4, 69, -3, -117, -25, 52, -1, -33, -8, -55, -5, -143, 31, -57, 15, -19, 38, -33, 18, 62, 39, 66, 22, 86, 18)
@@ -8,14 +8,14 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Arr
 outlines = Array[PackedVector2Array]([PackedVector2Array(-117, -25, 80, -30, 147, 29, 62, 39, -19, 38, -143, 31), PackedVector2Array(-55, -5, -57, 15, -33, 18, -12, 15, -13, -4, -33, -8), PackedVector2Array(52, -1, 41, 6, 47, 16, 66, 22, 86, 18, 94, 11, 90, 1, 69, -3)])
 agent_radius = 0.0
 
-[node name="Floor" type="Node2D"]
+[node name="Floor" type="Node2D" unique_id=578512652]
 position = Vector2(178, 100)
 script = ExtResource("1_4tfpl")
 script_name = "Floor"
 description = "Floor"
 interaction_polygon = [PackedVector2Array(-117, -25, 80, -30, 147, 29, 62, 39, -19, 38, -143, 31), PackedVector2Array(-55, -5, -57, 15, -33, 18, -12, 15, -13, -4, -33, -8), PackedVector2Array(52, -1, 41, 6, 47, 16, 66, 22, 86, 18, 94, 11, 90, 1, 69, -3)]
 
-[node name="Perimeter" type="NavigationRegion2D" parent="."]
+[node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=1116368055]
 visible = false
 modulate = Color(0, 1, 0, 1)
 navigation_polygon = SubResource("NavigationPolygon_nhhoh")
