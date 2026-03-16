@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://koq5oebhw727"]
+[gd_scene format=3 uid="uid://koq5oebhw727"]
 
-[ext_resource type="Script" path="res://game/rooms/outside/props/tree/prop_tree.gd" id="1_x6cqw"]
+[ext_resource type="Script" uid="uid://beq4fiyh328en" path="res://game/rooms/outside/props/tree/prop_tree.gd" id="1_x6cqw"]
 [ext_resource type="Texture2D" uid="uid://caddmlxc6h7hk" path="res://game/rooms/outside/props/tree/tree.png" id="2_4fb20"]
 
 [sub_resource type="Animation" id="Animation_kx0fw"]
@@ -56,12 +56,13 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_77rgy"]
 _data = {
-"tree": SubResource("Animation_kx0fw")
+&"tree": SubResource("Animation_kx0fw")
 }
 
-[node name="Tree" type="Area2D"]
+[node name="Tree" type="Area2D" unique_id=1871369727]
 position = Vector2(178, 100)
 script = ExtResource("1_x6cqw")
+frames = 2
 script_name = "Tree"
 description = "Tree"
 baseline = 26
@@ -70,18 +71,19 @@ cursor = 1
 interaction_polygon = PackedVector2Array(-184, -26, -190, -52, -178, -77, -148, -84, -126, -72, -117, -54, -120, -35, -140, -24, -137, 33, -160, 33, -160, -22)
 metadata/ANIM_NAME = "tree"
 
-[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=60729333]
 visible = false
 modulate = Color(1, 1, 0, 1)
 polygon = PackedVector2Array(-184, -26, -190, -52, -178, -77, -148, -84, -126, -72, -117, -54, -120, -35, -140, -24, -137, 33, -160, 33, -160, -22)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1753817115]
 texture_filter = 1
 texture = ExtResource("2_4fb20")
 hframes = 2
 frame = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_77rgy")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=610364809]
+libraries/ = SubResource("AnimationLibrary_77rgy")
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1678235576]
+affect_navigation_mesh = true

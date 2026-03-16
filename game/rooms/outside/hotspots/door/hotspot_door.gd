@@ -8,7 +8,7 @@ extends PopochiuHotspot
 #region Virtual ####################################################################################
 # When the node is clicked
 func _on_click() -> void:
-	E.goto_room("House")
+	R.goto_room("House")
 
 
 func _on_double_click() -> void:
@@ -43,6 +43,14 @@ func _on_item_used(_item: PopochiuInventoryItem) -> void:
 #	if item == I.Key:
 #		await C.player.say("No can do")
 
+
+
+# Called when the hotspot starts moving
+func _on_movement_started() -> void:
+	pass
+# Called when the hotspot stops moving
+func _on_movement_ended() -> void:
+	pass
 
 #endregion
 

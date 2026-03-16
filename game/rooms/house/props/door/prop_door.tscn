@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://dx6f3acdo8ibe"]
+[gd_scene format=3 uid="uid://dx6f3acdo8ibe"]
 
-[ext_resource type="Script" path="res://game/rooms/house/props/door/prop_door.gd" id="1_2b401"]
+[ext_resource type="Script" uid="uid://brp8uwwixu6b2" path="res://game/rooms/house/props/door/prop_door.gd" id="1_2b401"]
 [ext_resource type="Texture2D" uid="uid://f171wequ4nvp" path="res://game/rooms/house/props/door/door.png" id="2_hhhw7"]
 
 [sub_resource type="Animation" id="Animation_lqade"]
@@ -56,29 +56,31 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tafkb"]
 _data = {
-"door": SubResource("Animation_lqade")
+&"door": SubResource("Animation_lqade")
 }
 
-[node name="Door" type="Area2D"]
+[node name="Door" type="Area2D" unique_id=407662426]
 position = Vector2(178, 100)
 script = ExtResource("1_2b401")
+frames = 2
 script_name = "Door"
 description = "Door"
 cursor = 1
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 metadata/ANIM_NAME = "door"
 
-[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=235432149]
 visible = false
 modulate = Color(1, 1, 0, 1)
 polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1515990647]
 texture_filter = 1
 texture = ExtResource("2_hhhw7")
 hframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_tafkb")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=65517137]
+libraries/ = SubResource("AnimationLibrary_tafkb")
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1340197785]
+affect_navigation_mesh = true
