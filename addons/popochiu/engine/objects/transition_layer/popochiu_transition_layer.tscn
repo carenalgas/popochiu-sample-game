@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://b1pvo43ed3eey"]
+[gd_scene format=3 uid="uid://b1pvo43ed3eey"]
 
 [ext_resource type="Script" uid="uid://8b7nsehqvamg" path="res://addons/popochiu/engine/objects/transition_layer/popochiu_transition_layer.gd" id="1"]
 [ext_resource type="Shader" uid="uid://cwb0kli6t86g0" path="res://addons/popochiu/engine/shaders/transition_layer.gdshader" id="2_uakjn"]
