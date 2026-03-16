@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://dn1w5www2h22w"]
+[gd_scene format=3 uid="uid://dn1w5www2h22w"]
 
-[ext_resource type="Script" path="res://game/rooms/outside/props/bg/prop_bg.gd" id="1_qqcha"]
+[ext_resource type="Script" uid="uid://durekinyjdkm1" path="res://game/rooms/outside/props/bg/prop_bg.gd" id="1_qqcha"]
 [ext_resource type="Texture2D" uid="uid://4cs18ht65ykl" path="res://game/rooms/outside/props/bg/bg.png" id="2_3k73v"]
 
 [sub_resource type="Animation" id="Animation_sbgys"]
@@ -56,10 +56,10 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i1p7x"]
 _data = {
-"bg": SubResource("Animation_sbgys")
+&"bg": SubResource("Animation_sbgys")
 }
 
-[node name="Bg" type="Area2D"]
+[node name="Bg" type="Area2D" unique_id=1216794558]
 z_index = -1
 position = Vector2(178, 100)
 input_pickable = false
@@ -72,17 +72,18 @@ cursor = 1
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 metadata/ANIM_NAME = "bg"
 
-[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=154622166]
 visible = false
 modulate = Color(1, 1, 0, 1)
 polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=36255775]
 texture_filter = 1
 texture = ExtResource("2_3k73v")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_i1p7x")
-}
-autoplay = "bg"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=307307896]
+libraries/ = SubResource("AnimationLibrary_i1p7x")
+autoplay = &"bg"
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=484901577]
+affect_navigation_mesh = true

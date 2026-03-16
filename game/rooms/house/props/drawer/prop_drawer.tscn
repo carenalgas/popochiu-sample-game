@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://be5ep0mj6yhax"]
+[gd_scene format=3 uid="uid://be5ep0mj6yhax"]
 
-[ext_resource type="Script" path="res://game/rooms/house/props/drawer/prop_drawer.gd" id="1_7xu6l"]
+[ext_resource type="Script" uid="uid://dpsx5y3h3uaha" path="res://game/rooms/house/props/drawer/prop_drawer.gd" id="1_7xu6l"]
 [ext_resource type="Texture2D" uid="uid://bpkjenl3ye7nr" path="res://game/rooms/house/props/drawer/drawer.png" id="2_ih30d"]
 
 [sub_resource type="Animation" id="Animation_588v8"]
@@ -56,10 +56,10 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_obb72"]
 _data = {
-"drawer": SubResource("Animation_588v8")
+&"drawer": SubResource("Animation_588v8")
 }
 
-[node name="Drawer" type="Area2D"]
+[node name="Drawer" type="Area2D" unique_id=801936662]
 position = Vector2(178, 100)
 script = ExtResource("1_7xu6l")
 script_name = "Drawer"
@@ -68,17 +68,18 @@ cursor = 1
 interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 metadata/ANIM_NAME = "drawer"
 
-[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1276202246]
 visible = false
 modulate = Color(1, 1, 0, 1)
 polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1068285426]
 texture_filter = 1
 texture = ExtResource("2_ih30d")
 hframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_obb72")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=825338124]
+libraries/ = SubResource("AnimationLibrary_obb72")
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=2142985549]
+affect_navigation_mesh = true

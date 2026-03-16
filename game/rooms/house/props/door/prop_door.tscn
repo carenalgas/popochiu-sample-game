@@ -81,3 +81,6 @@ hframes = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=65517137]
 libraries/ = SubResource("AnimationLibrary_tafkb")
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1340197785]
+affect_navigation_mesh = true
