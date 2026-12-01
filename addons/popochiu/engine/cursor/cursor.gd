@@ -1,6 +1,9 @@
+# @popochiu-docs-category game-user-interface
 class_name PopochiuCursor
 extends CanvasLayer
 
+## Legacy cursor [Type] enum kept for compatibility with older code and
+## creation popups. Values represent named cursor states used by the UI.
 # TODO: Deprecate this? I'll leave it here while we merge the refactor for the
 # 		creation popups because in those the Cursor.Type enum is used.
 enum Type {
@@ -18,17 +21,24 @@ enum Type {
 	WAIT,
 }
 
-@export var is_pixel_perfect := false
-
+## When [code]true[/code], methods that respect blocking (for example
+## [method show_cursor] and [method set_secondary_cursor_texture]) will ignore
+## requests unless their `ignore_block` parameter is [code]true[/code].
 var is_blocked := false
 
+## The primary cursor node ([AnimatedSprite2D]) used for rendering cursor
+## animations and determining main cursor size and offset.
 @onready var main_cursor: AnimatedSprite2D = $MainCursor
+
+## The secondary cursor node ([Sprite2D]) used for temporary textures such as
+## item cursors or overlays. Its visibility and texture are controlled at runtime.
 @onready var secondary_cursor: Sprite2D = $SecondaryCursor
 
 
 #region Godot ######################################################################################
 func _init() -> void:
-	Engine.register_singleton(&"Cursor", self)
+	if not Engine.has_singleton(&"Cursor"):
+		Engine.register_singleton(&"Cursor", self)
 
 
 func _ready():
@@ -45,29 +55,20 @@ func _process(delta):
 	) as Texture2D).get_size()
 	
 	var mouse_position: Vector2 = main_cursor.get_global_mouse_position()
-	
-	if is_pixel_perfect:
+	if PopochiuUtils.e.settings.is_pixel_perfect:
 		# Thanks to @whyshchuck
-		main_cursor.position = Vector2i(mouse_position)
-		secondary_cursor.position = Vector2i(mouse_position)
-	else:
-		main_cursor.position = mouse_position
-		secondary_cursor.position = mouse_position
+		mouse_position = Vector2i(mouse_position)
 	
-	if main_cursor.position.x < 1.0:
-		main_cursor.position.x = 1.0
-	elif main_cursor.position.x > PopochiuUtils.e.width - 2.0:
-		main_cursor.position.x = PopochiuUtils.e.width - 2.0
-	
-	if main_cursor.position.y < 1.0:
-		main_cursor.position.y = 1.0
-	elif main_cursor.position.y > PopochiuUtils.e.height - 2.0:
-		main_cursor.position.y = PopochiuUtils.e.height - 2.0
+	main_cursor.position.x = clamp(mouse_position.x, 1, PopochiuUtils.e.width  - 2.0)
+	main_cursor.position.y = clamp(mouse_position.y, 1, PopochiuUtils.e.height - 2.0)
+	secondary_cursor.position = main_cursor.position
 
 
 #endregion
 
 #region Public #####################################################################################
+## Shows the cursor using [param anim_name]. If the cursor is blocked the call is ignored, unless
+## [param ignore_block] is [code]true[/code]. If the animation does not exist, an error is logged.
 func show_cursor(anim_name := "normal", ignore_block := false) -> void:
 	if not ignore_block and is_blocked: return
 	
@@ -83,6 +84,10 @@ func show_cursor(anim_name := "normal", ignore_block := false) -> void:
 	secondary_cursor.hide()
 
 
+## Sets the secondary cursor texture to [param texture]. If the cursor is blocked the call is ignored, unless
+## [param ignore_block] is [code]true[/code].
+##
+## When [member PopochiuUtils.e.settings.scale_gui] (**experimental**) is enabled, the texture is scaled relative to the main cursor height.
 func set_secondary_cursor_texture(texture: Texture2D, ignore_block := false) -> void:
 	if not ignore_block and is_blocked: return
 	
@@ -98,6 +103,8 @@ func set_secondary_cursor_texture(texture: Texture2D, ignore_block := false) -> 
 	secondary_cursor.show()
 
 
+## Removes the secondary cursor texture.[br]
+## Restores default scale when GUI scaling (**experimental**) is enabled.
 func remove_secondary_cursor_texture() -> void:
 	secondary_cursor.texture = null
 	
@@ -107,53 +114,72 @@ func remove_secondary_cursor_texture() -> void:
 	secondary_cursor.hide()
 
 
+## Sets visibility of both main and secondary cursors to [param is_visible].
 func toggle_visibility(is_visible: bool) -> void:
 	main_cursor.visible = is_visible
 	secondary_cursor.visible = is_visible
 
 
+## Causes the cursor to enter a blocked state. While blocked, cursor update calls that respect blocking
+## (for example `show_cursor` and `set_secondary_cursor_texture`) are ignored unless their `ignore_block`
+## parameter is used.
 func block() -> void:
 	is_blocked = true
 
 
+## Clears the cursor blocked state, allowing cursor methods to update the cursor again. This does not
+## change the current cursor animation or texture.
 func unblock() -> void:
 	is_blocked = false
 
 
+## Scale both main and secondary cursors by a [param factor] ([Vector2]).
 func scale_cursor(factor: Vector2) -> void:
 	secondary_cursor.scale = factor
 	main_cursor.scale = factor
 
 
+## Returns the current cursor position as a [Vector2].
 func get_position() -> Vector2:
 	return secondary_cursor.position
 
 
+## Replaces the main cursor sprite frames (and offset) with those from [param new_node]
+## ([AnimatedSprite2D]).
 func replace_frames(new_node: AnimatedSprite2D) -> void:
 	main_cursor.sprite_frames = new_node.sprite_frames
+	main_cursor.centered = new_node.centered
 	main_cursor.offset = new_node.offset
 
 
+## Hides the main cursor.
 func hide_main_cursor() -> void:
 	main_cursor.hide()
 
 
+## Shows the main cursor.
 func show_main_cursor() -> void:
 	main_cursor.show()
 
 
+## Hides the secondary cursor.
 func hide_secondary_cursor() -> void:
 	secondary_cursor.hide()
 
 
+## Shows the secondary cursor.
 func show_secondary_cursor() -> void:
 	secondary_cursor.show()
 
 
+## Returns the snake_case name of the cursor [Type] at index [param idx] as a [String].
 func get_type_name(idx: int) -> String:
 	return Type.keys()[idx].to_snake_case()
 
 
+## Returns the current cursor height in pixels as an [int]. Uses the visible cursor's texture
+## height. If the main cursor is visible uses its current frame height, otherwise the secondary
+## cursor texture is used.
 func get_cursor_height() -> int:
 	var height := 0
 	

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=21 format=4 uid="uid://bdjtkaioq2hln"]
+[gd_resource type="Theme" format=4 uid="uid://bdjtkaioq2hln"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjx2d"]
 content_margin_left = 2.0
@@ -72,6 +72,15 @@ data = PackedByteArray("AAEAAAANAIAAAwBQRFNJRwAAAAEAAQX0AAAACEdERUYDBAAkAAEF/AAA
 font_name = "Minecraftia"
 style_name = "Regular"
 msdf_pixel_range = 8
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
 cache/0/16/0/ascent = 28.0
 cache/0/16/0/descent = -6.0
 cache/0/16/0/underline_position = -1.1875
