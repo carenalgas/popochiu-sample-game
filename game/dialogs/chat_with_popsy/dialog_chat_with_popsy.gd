@@ -21,7 +21,9 @@ func _option_selected(opt: PopochiuDialogOption) -> void:
 	# each one
 	match opt.id:
 		"StopWhining":
-			await C.Popsy.say("Bwaaah! I'm hungry!!!", "sad")
+			C.Popsy.emotion = "sad"
+			await C.Popsy.say("Bwaaah! I'm hungry!!!")
+			C.Popsy.emotion = ""
 			await C.player.say("I know, but please, stop crying like that...")
 			await C.Popsy.say("* sniff *")
 			opt.turn_off()
@@ -29,12 +31,16 @@ func _option_selected(opt: PopochiuDialogOption) -> void:
 		"OfferHelp":
 			await D.say_selected()
 			await E.camera.shake_bg(1.0, 3.0)
-			await C.Popsy.say("I WANT AN APPLE!!!", "sad")
+			C.Popsy.emotion = "sad"
+			await C.Popsy.say("I WANT AN APPLE!!!")
+			C.Popsy.emotion = ""
 		"PickToy":
 			await D.say_selected()
 			await C.Popsy.say("No, it's boring!")
 			await C.Popsy.say("I'm bored!")
-			await C.Popsy.say("AND I'M HUNGRY!!!", "sad")
+			C.Popsy.emotion = "sad"
+			await C.Popsy.say("AND I'M HUNGRY!!!")
+			C.Popsy.emotion = ""
 			await C.player.say("Oh my...")
 		"Bye":
 			await C.player.say("Hold on!")

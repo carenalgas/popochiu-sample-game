@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://25aunriun0y4"]
+[gd_scene format=3 uid="uid://25aunriun0y4"]
 
-[ext_resource type="Script" path="res://game/inventory_items/toy_car/inventory_item_toy_car.gd" id="1_63k54"]
+[ext_resource type="Script" uid="uid://cvbjvjhbckfrc" path="res://game/inventory_items/toy_car/inventory_item_toy_car.gd" id="1_63k54"]
 [ext_resource type="Texture2D" uid="uid://bwo0kpoh3yuqq" path="res://game/inventory_items/toy_car/inv_toy_car.png" id="1_bwmth"]
 
-[node name="ItemToyCar" type="TextureRect"]
+[node name="ItemToyCar" type="TextureRect" unique_id=981636313]
 texture_filter = 1
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -13,3 +13,5 @@ stretch_mode = 5
 script = ExtResource("1_63k54")
 script_name = "ToyCar"
 description = "Toy Car"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2051769756]
