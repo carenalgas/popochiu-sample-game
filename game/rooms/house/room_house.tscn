@@ -81,6 +81,7 @@ obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector
 look_at_point = Vector2(-10, -10)
 
 [node name="Door" parent="Props" unique_id=21046256 instance=ExtResource("3_tqtm2")]
+frames = 2
 obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 baseline = -30
 walk_to_point = Vector2(-80.6351, -17.6389)
