@@ -1,10 +1,11 @@
-@icon("res://addons/popochiu/icons/inventory_item.png")
+# @popochiu-docs-category game-objects
+@icon("res://addons/popochiu/icons/inventory_item.svg")
 class_name PopochiuInventoryItem
 extends TextureRect
-## An inventory item.
+## Represents an item that can be collected, stored in the inventory, and used on objects.
 ##
-## Characters can collect these items and use them on things. They can also handle interactions and
-## be used on other objects (i.e. [PopochiuClickable] or other inventory items).
+## Inventory items can handle click interactions and be combined with other items or used on
+## [PopochiuClickable] objects.
 
 ## Used to allow devs to define the cursor type for the clickable.
 const CURSOR := preload("res://addons/popochiu/engine/cursor/cursor.gd")
@@ -21,13 +22,34 @@ signal unselected
 @export var description := "" : get = get_description
 ## The cursor to use when the mouse hovers the object.
 @export var cursor: CURSOR.Type = CURSOR.Type.USE
+## The maximum number of this item the player can own at one time.[br]
+## Defaults to [code]1[/code], which preserves the legacy single-item behaviour.
+## Cannot be set below [code]1[/code]: a value of zero or less would make the item permanently
+## un-addable and break the first-add vs. stacking logic inside [method add].
+@export var max_quantity := 1 : set = set_max_quantity
 
 
-## Whether this item is actually inside the inventory GUI.
-var in_inventory := false : set = set_in_inventory
+## The number of this item the player currently owns. Use this property to check ownership and
+## stack sizes.
+var quantity_owned := 0
+## @deprecated Available in 2.2 - Will be removed in 2.3. Use [member quantity_owned] instead. Kept
+## for backward compatibility.
+## Reading returns [code]true[/code] if [member quantity_owned] is greater than [code]0[/code].[br]
+## Setting [code]true[/code] ensures [member quantity_owned] is at least [code]1[/code].[br]
+## Setting [code]false[/code] sets [member quantity_owned] to [code]0[/code].[br]
+## [b]Warning:[/b] Unlike [method add] and [method remove], this setter does not emit inventory
+## signals and does not update the inventory GUI. Use [method add] and [method remove] instead.
+var in_inventory: bool :
+	get: return quantity_owned > 0
+	set(value): set_in_inventory(value)
+## Whether this item has ever been in the inventory. Once true, it stays true.
+var ever_collected := false : set = set_ever_collected
 ## Stores the last [enum MouseButton] pressed on this object.
 var last_click_button := -1 # NOTE Don't know if this will make sense, or if it this object should
 # emit a signal about the click (command execution)
+
+# Dictionary storing command usage counts {command_id (Commands): count (int)}
+var _command_usage_count := {}
 
 
 #region Godot ######################################################################################
@@ -40,50 +62,60 @@ func _ready():
 #endregion
 
 #region Virtual ####################################################################################
-## Called when the item is clicked in the inventory GUI.
-## [i]Virtual[/i].
+## Called when the item is clicked in the inventory GUI.[br]
+## Override this to define what happens when the item is clicked.
 func _on_click() -> void:
 	pass
 
 
-## Called when the item is right clicked in the inventory GUI.
-## [i]Virtual[/i].
+## Called when the item is right-clicked in the inventory GUI.[br]
+## Override this to define what happens when the item is right-clicked.
 func _on_right_click() -> void:
 	pass
 
 
-## Called when the item is middle clicked in the inventory GUI.
-## [i]Virtual[/i].
+## Called when the item is middle-clicked in the inventory GUI.[br]
+## Override this to define what happens when the item is middle-clicked.
 func _on_middle_click() -> void:
 	pass
 
 
-## When the item is clicked and there is another [param item] currently selected.
-## [i]Virtual[/i].
+## Called when this item is clicked while another [param item] is selected.[br]
+## Override this to define what happens when this item is used on another item.
 func _on_item_used(item: PopochiuInventoryItem) -> void:
 	pass
 
 
-## Called after the item is added to the inventory.
-## [i]Virtual[/i].
+## Called after the item is added to the inventory.[br]
+## Override this to implement custom behavior (e.g. playing a sound).
 func _on_added_to_inventory() -> void:
 	pass
 
 
-## Called when the item is discarded from the inventory.
-## [i]Virtual[/i].
+## Called when the item is discarded from the inventory.[br]
+## Override this to implement custom behavior (e.g. playing a sound).
 func _on_discard() -> void:
+	pass
+
+
+## Called when [member quantity_owned] changes due to stacking or partial removal — i.e., when
+## the item slot stays in the inventory but the count changes.[br]
+## Override this to react to quantity changes (e.g. play a different sound for 1 vs. many coins).
+func _on_quantity_changed(_old_qty: int, _new_qty: int) -> void:
 	pass
 
 
 #endregion
 
 #region Public #####################################################################################
-## Adds this item to the inventory. If [param animate] is [code]true[/code], the inventory GUI will
-## show an animation as a feedback of this action. It will depend on the implementation of the
-## inventory in the GUI.[br][br]
+## Adds [param quantity] of this item to [param character]'s inventory (default: player character).
+## [param quantity] defaults to [code]1[/code].
+## On first add, the GUI shows an entrance animation; subsequent stack additions only emit
+## [signal PopochiuIInventory.item_quantity_updated].
+##
 ## [i]This method is intended to be used inside a [method Popochiu.queue] of instructions.[/i]
-## [br][br]Example of how to use it when interacting with a [PopochiuProp]:
+##
+## Example:
 ## [codeblock]
 ## func on_click() -> void:
 ##     E.queue([
@@ -92,65 +124,54 @@ func _on_discard() -> void:
 ##         I.Key.queue_add()
 ##     ])
 ## [/codeblock]
-func queue_add(animate := true) -> Callable:
-	return func (): await add(animate)
+func queue_add(quantity := 1, character: PopochiuCharacter = null) -> Callable:
+	return func (): await add(quantity, character)
 
 
-## Adds this item to the inventory. If [param animate] is [code]true[/code], the inventory GUI will
-## show an animation as a feedback of this action. It will depend on the implementation of the
-## inventory in the GUI.
-## [br][br]Example of how to use it when interacting with a [PopochiuProp]:
+## Adds [param quantity] of this item to [param character]'s inventory (default: player character).
+## [param quantity] defaults to [code]1[/code].
+## On first add, the GUI shows an entrance animation; subsequent stack additions only emit
+## [signal PopochiuIInventory.item_quantity_updated].
+##
+## Example:
 ## [codeblock]
 ## func on_click() -> void:
 ##     await C.walk_to_clicked()
 ##     await C.player.say("I'm gonna take this with me")
 ##     await I.Key.add()
+##     # Add three coins at once:
+##     await I.Coin.add(3)
+##     # Add Key to Popsy's inventory:
+##     await I.Key.add(1, C.Popsy)
 ## [/codeblock]
-func add(animate := true) -> void:
-	if PopochiuUtils.i.is_full():
-		PopochiuUtils.print_error("Couldn't add %s. Inventory is full." % script_name)
-		
-		await get_tree().process_frame
-		return
-	
-	if not in_inventory:
-		PopochiuUtils.g.block()
-
-		PopochiuUtils.i.items.append(script_name)
-		
-		PopochiuUtils.i.item_added.emit(self, animate)
-		in_inventory = true
-		
-		await PopochiuUtils.i.item_add_done
-
-		PopochiuUtils.g.unblock(true)
-
-		return
-	
-	await get_tree().process_frame
+func add(quantity := 1, character: PopochiuCharacter = null) -> void:
+	await PopochiuUtils.i.add_item(self, quantity, character)
 
 
-## Adds this item to the inventory and makes it the current selected item (the cursor will look like
-## the item's texture). Pass [param animate] as [code]false[/code] if you do not want the inventory
-## GUI to animate when the item is added.[br][br]
+## Adds [param quantity] of this item to [param character]'s inventory (default: player character)
+## and makes it the active item (cursor shows the item's texture).
+##
 ## [i]This method is intended to be used inside a [method Popochiu.queue] of instructions.[/i]
-func queue_add_as_active(animate := true) -> Callable:
-	return func (): await add_as_active(animate)
+func queue_add_as_active(quantity := 1, character: PopochiuCharacter = null) -> Callable:
+	return func (): await add_as_active(quantity, character)
 
 
-## Adds this item to the inventory and makes it the current selected item (the cursor will look like
-## the item's texture). Pass [param animate] as [code]false[/code] if you do not want the inventory
-## GUI to animate when the item is added.
-func add_as_active(animate := true) -> void:
-	await add(animate)
+## Adds [param quantity] of this item to [param character]'s inventory (default: player character)
+## and makes it the active item (cursor shows the item's texture).
+func add_as_active(quantity := 1, character: PopochiuCharacter = null) -> void:
+	await add(quantity, character)
 	
 	PopochiuUtils.i.set_active_item(self)
 
 
-## Removes the item from the inventory (its instance will be kept in memory). Pass [param animate]
-## as [code]true[/code] if you want the inventory GUI to animate when the item is removed.[br][br]
+## Removes [param quantity] of this item from [param character]'s inventory (default: player
+## character). Instance is kept in memory.
+## Call without params or pass [param quantity] as [code]0[/code] (the default) to remove the
+## full stack.
+##
 ## [i]This method is intended to be used inside a [method Popochiu.queue] of instructions.[/i]
-## [br][br]Example of how to use it when using an item on a [PopochiuProp]:
+##
+## Example:
 ## [codeblock]
 ## func on_item_used(item: PopochiuInventoryItem) -> void:
 ##     if item == I.ToyCar:
@@ -159,35 +180,33 @@ func add_as_active(animate := true) -> void:
 ##             I.ToyCar.queue_remove()
 ##         ])
 ## [/codeblock]
-func queue_remove(animate := false) -> Callable:
-	return func (): await remove(animate)
+func queue_remove(quantity: int = 0, character: PopochiuCharacter = null) -> Callable:
+	return func (): await remove(quantity, character)
 
 
-## Removes the item from the inventory (its instance will be kept in memory). Pass [param animate]
-## as [code]true[/code] if you want the inventory GUI to animate when the item is removed.
-## [br][br]Example of how to use it when using an item on a [PopochiuProp]:
+## Removes [param quantity] of this item from [param character]'s inventory (default: player
+## character). Instance is kept in memory.
+## Call without params or pass [param quantity] as [code]0[/code] (the default) to remove the
+## full stack.
+##
+## Example:
 ## [codeblock]
 ## func on_item_used(item: PopochiuInventoryItem) -> void:
 ##     if item == I.ToyCar:
 ##         await C.player.say("Here is your toy car")
 ##         await I.ToyCar.remove()
 ## [/codeblock]
-func remove(animate := false) -> void:
-	in_inventory = false
-	
-	PopochiuUtils.i.items.erase(script_name)
-	PopochiuUtils.i.set_active_item(null)
-	# TODO: Maybe this signal should be triggered once the await has finished
-	PopochiuUtils.i.item_removed.emit(self, animate)
-	
-	await PopochiuUtils.i.item_remove_done
-	
-	PopochiuUtils.g.unblock()
+func remove(quantity: int = 0, character: PopochiuCharacter = null) -> void:
+	await PopochiuUtils.i.remove_item(self, quantity, character)
 
 
-## Replaces this inventory item by [param new_item]. Useful when combining items.[br][br]
+## Replaces this inventory item with [param new_item] in [param character]'s inventory
+## (default: player character). Useful when combining items. Replacing removes the whole collected
+## quantity of this item and adds exactly one quantity of [param new_item].
+##
 ## [i]This method is intended to be used inside a [method Popochiu.queue] of instructions.[/i]
-## [br][br]Example of how to use it when combining two inventory items:
+##
+## Example:
 ## [codeblock]
 ## # This is the script of the InventoryItemHook.gd (I.Hook)
 ## func on_item_used(item: PopochiuInventoryItem) -> void:
@@ -197,12 +216,15 @@ func remove(animate := false) -> void:
 ##             queue_replace(I.RopeWithHook)
 ##         ])
 ## [/codeblock]
-func queue_replace(new_item: PopochiuInventoryItem) -> Callable:
-	return func (): await replace(new_item)
+func queue_replace(new_item: PopochiuInventoryItem, character: PopochiuCharacter = null) -> Callable:
+	return func (): await replace(new_item, character)
 
 
-## Replaces this inventory item by [param new_item]. Useful when combining items.
-## [br][br]Example of how to use it when combining two inventory items:
+## Replaces this inventory item with [param new_item] in [param character]'s inventory
+## (default: player character). Useful when combining items. Replacing removes the whole collected
+## quantity of this item and adds exactly one quantity of [param new_item].
+##
+## Example:
 ## [codeblock]
 ## # This is the script of the InventoryItemHook.gd (I.Hook)
 ## func on_item_used(item: PopochiuInventoryItem) -> void:
@@ -210,41 +232,8 @@ func queue_replace(new_item: PopochiuInventoryItem) -> Callable:
 ##         await I.Rope.remove()
 ##         await replace(I.RopeWithHook)
 ## [/codeblock]
-func replace(new_item: PopochiuInventoryItem) -> void:
-	in_inventory = false
-	
-	PopochiuUtils.i.items.erase(script_name)
-	PopochiuUtils.i.set_active_item(null)
-	PopochiuUtils.i.items.append(new_item.script_name)
-	new_item.in_inventory = true
-	
-	PopochiuUtils.i.item_replaced.emit(self, new_item)
-	
-	await PopochiuUtils.i.item_replace_done
-	
-	# NOTE: Inventory items should not be in charge of handling the GUI unblock. This should be
-	# 		done by the GUI itself.
-	PopochiuUtils.g.unblock()
-
-
-# NOTE: Maybe this is not necessary since we can have the same with [method queue_remove].
-## Removes the item from the inventory (its instance will be kept in memory). Pass [param animate]
-## as [code]true[/code] if you want the inventory GUI to animate when the item is removed.[br][br]
-## [i]This method is intended to be used inside a [method Popochiu.queue] of instructions.[/i]
-func queue_discard(animate := false) -> Callable:
-	return func (): await discard(animate)
-
-
-# NOTE: Maybe this is not necessary since we can have the same with [method remove].
-## Removes the item from the inventory (its instance will be kept in memory). Pass [param animate]
-## as [code]true[/code] if you want the inventory GUI to animate when the item is removed.
-func discard(animate := false) -> void:
-	_on_discard()
-	
-	PopochiuUtils.i.items.erase(script_name)
-	PopochiuUtils.i.item_discarded.emit(self)
-	
-	await remove(animate)
+func replace(new_item: PopochiuInventoryItem, character: PopochiuCharacter = null) -> void:
+	await PopochiuUtils.i.replace_item(self, new_item, character)
 
 
 ## Makes this item the current active item (the cursor will look like the item's texture).
@@ -301,6 +290,9 @@ func handle_command(button_idx: int) -> void:
 	
 	await call(prefix % suffix)
 
+	# Track command usage
+	_increment_command_count(PopochiuUtils.e.current_command)
+
 
 ## Deselects this item if it is the current [member PopochiuIInventory.active] item.
 func deselect() -> void:
@@ -308,13 +300,40 @@ func deselect() -> void:
 		PopochiuUtils.i.active = null
 
 
+## Returns [code]true[/code] if the [param command] has ever been invoked on this object.
+## This function is typically used in a command handler to provide different behaviors
+## depending on whether the command has been used before or not.
+func ever_invoked(command: int) -> bool:
+	return _command_usage_count.has(command) and _command_usage_count[command] > 0
+
+
+## Returns [code]true[/code] if this is the first time the [param command] is being invoked on this object.
+## This function is typically used in a command handler to provide different behaviors
+## depending on whether the command has been used before or not.
+func first_invoked(command: int) -> bool:
+	return not ever_invoked(command)
+
+
+## Returns the number of times the [param command] has been invoked on this object.
+func count_invoked(command: int) -> int:
+	return _command_usage_count.get(command, 0)
+
+
 #endregion
 
 #region SetGet #####################################################################################
-func set_in_inventory(value: bool) -> void:
-	in_inventory = value
+func set_max_quantity(value: int) -> void:
+	# Clamp to a minimum of 1: a value below 1 would make the item permanently un-addable
+	# and break the first-add vs. stacking logic inside add().
+	max_quantity = max(1, value)
+
+
+func set_ever_collected(value: bool) -> void:
+	# Once true, ever_collected can never be false again
+	if ever_collected:
+		return
 	
-	if in_inventory: _on_added_to_inventory()
+	ever_collected = value
 
 
 func get_description() -> String:
@@ -322,12 +341,29 @@ func get_description() -> String:
 		if description.is_empty():
 			description = name
 		return description
-	return PopochiuUtils.e.get_text(description)
+	return tr(description)
 
 
 #endregion
 
 #region Private ####################################################################################
+# Deprecated compatibility setter. This keeps the old silent state-toggling semantics, but new
+# code should use add()/remove() for gameplay flows or PopochiuIInventory.register_existing_item()
+# for GUI bootstrap registration.
+func set_in_inventory(value: bool) -> void:
+	PopochiuUtils.print_warning(
+		"Direct assignment to in_inventory is deprecated and only performs a silent state"
+		+ " change. Use add()/remove() for normal inventory flow."
+	)
+	PopochiuUtils.i.set_item_in_inventory_bg(self, value, PopochiuUtils.c.player)
+
+
+# Increments the usage count for the specified command
+func _increment_command_count(command_id: int) -> void:
+	_command_usage_count.get_or_add(command_id, 0)
+	_command_usage_count[command_id] += 1
+
+
 func _toggle_description(is_hover: bool) -> void:
 	if is_hover:
 		PopochiuUtils.g.mouse_entered_inventory_item.emit(self)
@@ -338,9 +374,9 @@ func _toggle_description(is_hover: bool) -> void:
 
 
 func _on_gui_input(event: InputEvent) -> void: 
-	if not PopochiuUtils.is_click_or_touch_pressed(event): return
+	if not PopochiuUtils.is_click_pressed(event): return
 	
-	var event_index := PopochiuUtils.get_click_or_touch_index(event)
+	var event_index := PopochiuUtils.get_click_button_index(event)
 	
 	# Fix #224 Clean E.clicked when an inventory item is clicked to ensure that the event is not
 	# mishandled by the GUI

@@ -1,3 +1,4 @@
+# @popochiu-docs-category game-user-interface
 class_name SimpleClickCommands
 extends PopochiuCommands
 ## Defines the commands and fallback methods for the 2-click Context-sensitive GUI.
@@ -30,7 +31,7 @@ func fallback() -> void:
 ## Called when players click (LMB) a [PopochiuClickable].
 func click_clickable() -> void:
 	if PopochiuUtils.i.active:
-		await PopochiuUtils.g.show_system_text("Can't USE %s with %s" % [
+		await PopochiuUtils.g.show_system_text("Can't USE %s with %s", [
 			PopochiuUtils.i.active.description, PopochiuUtils.e.clicked.description
 		])
 	else:
@@ -42,17 +43,17 @@ func right_click_clickable() -> void:
 	await PopochiuUtils.g.show_system_text("Can't EXAMINE it")
 
 
-## Called when players click (LMB) a [PopochiuInvenoryItem].
+## Called when players click (left mouse button) a [PopochiuInventoryItem].
 func click_inventory_item() -> void:
 	if PopochiuUtils.i.active and PopochiuUtils.i.active != PopochiuUtils.i.clicked:
-		await PopochiuUtils.g.show_system_text("Can't USE %s with %s" % [
+		await PopochiuUtils.g.show_system_text("Can't USE %s with %s", [
 			PopochiuUtils.i.active.description, PopochiuUtils.i.clicked.description
 		])
 	else:
 		PopochiuUtils.i.clicked.set_active()
 
 
-## Called when players right click (RMB) a [PopochiuInvenoryItem].
+## Called when players right click (right mouse button) a [PopochiuInventoryItem].
 func right_click_inventory_item() -> void:
 	await PopochiuUtils.g.show_system_text('Nothing to see in this item')
 

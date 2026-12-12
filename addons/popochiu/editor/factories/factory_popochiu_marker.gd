@@ -8,6 +8,7 @@ func _init() -> void:
 	_type_method = PopochiuEditorHelper.is_marker
 	_obj_room_group = "Markers"
 	_path_template = "/markers/%s/marker_%s"
+	_register_for_translation = false
 
 
 #endregion
@@ -28,6 +29,9 @@ func create(param: PopochiuRoomObjFactoryParam) -> int:
 	# Create the instance
 	var new_obj: Marker2D = Marker2D.new()
 	new_obj.name = _pascal_name
+
+	# Make the node invisible (we have custom gizmos for Marker2D in rooms)
+	new_obj.visible = false
 
 	# Save the marker scene (.tscn) and put it into _scene class property
 	result_code = _save_obj_scene(new_obj)

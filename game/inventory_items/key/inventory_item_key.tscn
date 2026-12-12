@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://ygvg8j0yu0y7"]
+[gd_scene format=3 uid="uid://ygvg8j0yu0y7"]
 
 [ext_resource type="Texture2D" uid="uid://i16clg73qyjx" path="res://game/inventory_items/key/key.png" id="1_jj6ec"]
-[ext_resource type="Script" path="res://game/inventory_items/key/inventory_item_key.gd" id="1_qo0ea"]
+[ext_resource type="Script" uid="uid://5fkkpwedk11f" path="res://game/inventory_items/key/inventory_item_key.gd" id="1_qo0ea"]
 
-[node name="ItemKey" type="TextureRect"]
+[node name="ItemKey" type="TextureRect" unique_id=1244695531]
 texture_filter = 1
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -13,3 +13,5 @@ stretch_mode = 5
 script = ExtResource("1_qo0ea")
 script_name = "Key"
 description = "Key"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=965251185]
