@@ -8,7 +8,7 @@ extends PopochiuHotspot
 #region Virtual ####################################################################################
 # When the node is clicked
 func _on_click() -> void:
-	E.goto_room("House")
+	R.goto_room("House")
 
 
 func _on_double_click() -> void:
