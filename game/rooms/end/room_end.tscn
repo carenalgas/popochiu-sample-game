@@ -1,31 +1,30 @@
-[gd_scene load_steps=3 format=3 uid="uid://lrylok6y7838"]
+[gd_scene format=3 uid="uid://lrylok6y7838"]
 
-[ext_resource type="Script" path="res://game/rooms/end/room_end.gd" id="1_321du"]
+[ext_resource type="Script" uid="uid://dihdkhw4vnh23" path="res://game/rooms/end/room_end.gd" id="1_321du"]
 [ext_resource type="FontFile" uid="uid://dixh1egf7k2fb" path="res://addons/popochiu/engine/objects/gui/fonts/monkeyisland_1991.ttf" id="2_7ai0s"]
 
-[node name="RoomEnd" type="Node2D"]
+[node name="RoomEnd" type="Node2D" unique_id=482267344]
 script = ExtResource("1_321du")
 script_name = "End"
 has_player = false
 width = 320
 height = 180
-popochiu_placeholder = null
 
-[node name="WalkableAreas" type="Node2D" parent="."]
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1544113882]
 
-[node name="Props" type="Node2D" parent="."]
+[node name="Props" type="Node2D" parent="." unique_id=1663096]
 
-[node name="Hotspots" type="Node2D" parent="."]
+[node name="Hotspots" type="Node2D" parent="." unique_id=410097239]
 
-[node name="Regions" type="Node2D" parent="."]
+[node name="Regions" type="Node2D" parent="." unique_id=1570385646]
 
-[node name="Markers" type="Node2D" parent="."]
+[node name="Markers" type="Node2D" parent="." unique_id=641505586]
 
-[node name="Characters" type="Node2D" parent="."]
+[node name="Characters" type="Node2D" parent="." unique_id=8560688]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1191335582]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=542329225]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,7 +32,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="TheEnd" type="Label" parent="CanvasLayer"]
+[node name="TheEnd" type="Label" parent="CanvasLayer" unique_id=2021578110]
 unique_name_in_owner = true
 anchors_preset = 8
 anchor_left = 0.5

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4avwqdvrmwbk"]
 
-[ext_resource type="Theme" uid="uid://dpequqav4rjaf" path="" id="1_uayj6"]
+[ext_resource type="Theme" uid="uid://dpequqav4rjaf" path="res://addons/popochiu/engine/objects/gui/resources/base_gui_theme.tres" id="1_uayj6"]
 [ext_resource type="Script" uid="uid://bi0ko7s6ryyek" path="res://game/gui/templates/simple_click/components/simple_click_bar/simple_click_bar_custom.gd" id="2_qyo78"]
 [ext_resource type="Texture2D" uid="uid://b4kj6owdtiopm" path="res://game/gui/templates/simple_click/components/simple_click_bar/images/simple_click_settings_button.png" id="3_bnlos"]
 

@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://maaovjqnhr4o"]
+[gd_scene format=3 uid="uid://maaovjqnhr4o"]
 
-[ext_resource type="Script" path="res://game/characters/popsy/character_popsy.gd" id="1_ig3ly"]
+[ext_resource type="Script" uid="uid://bfbaswy6sq3yj" path="res://game/characters/popsy/character_popsy.gd" id="1_ig3ly"]
 [ext_resource type="Texture2D" uid="uid://3evot4qldsii" path="res://game/characters/popsy/popsy.png" id="2_6uw21"]
 
 [sub_resource type="Animation" id="Animation_q5aqr"]
@@ -213,16 +213,15 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wqofe"]
 _data = {
-"cry": SubResource("Animation_q5aqr"),
-"happy": SubResource("Animation_ljctk"),
-"idle": SubResource("Animation_fogx3"),
-"talk": SubResource("Animation_7hn5u")
+&"cry": SubResource("Animation_q5aqr"),
+&"happy": SubResource("Animation_ljctk"),
+&"idle": SubResource("Animation_fogx3"),
+&"talk": SubResource("Animation_7hn5u")
 }
 
-[node name="CharacterPopsy" type="Area2D"]
+[node name="CharacterPopsy" type="Area2D" unique_id=1179585588]
 script = ExtResource("1_ig3ly")
 text_color = Color(0.768627, 0.423529, 0.443137, 1)
-popochiu_placeholder = null
 script_name = "Popsy"
 description = "Popsy"
 cursor = 8
@@ -273,19 +272,17 @@ metadata/_popochiu_aseprite_config_ = {
 "wipe_old_anims": true
 }
 
-[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1116240141]
 visible = false
 polygon = PackedVector2Array(-13, -18, 6, -21, 21, -11, 22, 4, 6, 8, -4, 12, -23, 3)
 
-[node name="ScalingPolygon" type="CollisionPolygon2D" parent="."]
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=408123732]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_wqofe")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1305155082]
+libraries/ = SubResource("AnimationLibrary_wqofe")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775945611]
 texture_filter = 1
 position = Vector2(0, -8)
 texture = ExtResource("2_6uw21")

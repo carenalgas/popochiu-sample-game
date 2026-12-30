@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c6yr1sqikdkfg"]
 
-[ext_resource type="Script" path="res://game/transition_layer/transition_layer.gd" id="1_qqrq6"]
+[ext_resource type="Script" uid="uid://dx17ncle51wid" path="res://game/transition_layer/transition_layer.gd" id="1_qqrq6"]
 [ext_resource type="Shader" uid="uid://cwb0kli6t86g0" path="res://addons/popochiu/engine/shaders/transition_layer.gdshader" id="2_3kfpr"]
 
 [sub_resource type="Animation" id="Animation_eqewg"]
@@ -728,7 +728,7 @@ shader_parameter/centered = true
 shader_parameter/stretch_mode = 0
 shader_parameter/windowbox = false
 shader_parameter/repeat = false
-shader_parameter/curtain_size = Vector2(384, 216)
+shader_parameter/curtain_size = Vector2(356, 200)
 
 [node name="TransitionLayer" type="Control" unique_id=471782632]
 visible = false

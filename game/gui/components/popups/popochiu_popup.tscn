@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cwxm37y6yq4ho"]
 
-[ext_resource type="Theme" uid="uid://dpequqav4rjaf" path="" id="1_ka41k"]
+[ext_resource type="Theme" uid="uid://dpequqav4rjaf" path="res://addons/popochiu/engine/objects/gui/resources/base_gui_theme.tres" id="1_ka41k"]
 [ext_resource type="Script" uid="uid://dxrfqspu78fky" path="res://game/gui/components/popups/popochiu_popup_custom.gd" id="2_17eu3"]
 [ext_resource type="StyleBox" uid="uid://b4amhsghrgr1o" path="res://game/gui/components/popups/popochiu_popup_panel_container.tres" id="3_f70il"]
 [ext_resource type="Texture2D" uid="uid://bjdox7w0fubno" path="res://game/gui/resources/images/close.png" id="4_jru48"]
 [ext_resource type="Texture2D" uid="uid://c2ab5npqqu1qh" path="res://game/gui/resources/images/close_highlight.png" id="5_h4jaq"]
 
-[node name="PopochiuPopup" type="Control" groups=["popochiu_gui_popup"]]
+[node name="PopochiuPopup" type="Control" unique_id=349234351 groups=["popochiu_gui_popup"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +16,7 @@ grow_vertical = 2
 theme = ExtResource("1_ka41k")
 script = ExtResource("2_17eu3")
 
-[node name="Overlay" type="PanelContainer" parent="."]
+[node name="Overlay" type="PanelContainer" parent="." unique_id=306672066]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,19 +24,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Overlay"]
+[node name="PanelContainer" type="PanelContainer" parent="Overlay" unique_id=804303512]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = ExtResource("3_f70il")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/PanelContainer" unique_id=1296301184]
 layout_mode = 2
 
-[node name="HeaderContainer" type="HBoxContainer" parent="Overlay/PanelContainer/VBoxContainer"]
+[node name="HeaderContainer" type="HBoxContainer" parent="Overlay/PanelContainer/VBoxContainer" unique_id=1162352796]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Overlay/PanelContainer/VBoxContainer/HeaderContainer"]
+[node name="Title" type="Label" parent="Overlay/PanelContainer/VBoxContainer/HeaderContainer" unique_id=608408695]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -44,7 +44,7 @@ text = "Title"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Close" type="TextureButton" parent="Overlay/PanelContainer/VBoxContainer/HeaderContainer"]
+[node name="Close" type="TextureButton" parent="Overlay/PanelContainer/VBoxContainer/HeaderContainer" unique_id=878416319]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
@@ -53,17 +53,17 @@ texture_normal = ExtResource("4_jru48")
 texture_pressed = ExtResource("5_h4jaq")
 texture_hover = ExtResource("5_h4jaq")
 
-[node name="FooterContainer" type="HBoxContainer" parent="Overlay/PanelContainer/VBoxContainer"]
+[node name="FooterContainer" type="HBoxContainer" parent="Overlay/PanelContainer/VBoxContainer" unique_id=736366584]
 layout_mode = 2
 size_flags_vertical = 10
 alignment = 1
 
-[node name="Ok" type="Button" parent="Overlay/PanelContainer/VBoxContainer/FooterContainer"]
+[node name="Ok" type="Button" parent="Overlay/PanelContainer/VBoxContainer/FooterContainer" unique_id=272655116]
 unique_name_in_owner = true
 layout_mode = 2
 text = "ok"
 
-[node name="Cancel" type="Button" parent="Overlay/PanelContainer/VBoxContainer/FooterContainer"]
+[node name="Cancel" type="Button" parent="Overlay/PanelContainer/VBoxContainer/FooterContainer" unique_id=754213867]
 unique_name_in_owner = true
 layout_mode = 2
 text = "cancel"

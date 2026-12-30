@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://dbv4ahlvu670x" path="res://game/gui/components/sound_volumes/sound_volumes.tscn" id="7_s8m2p"]
 [ext_resource type="Script" uid="uid://we6jrf2eyij4" path="res://addons/popochiu/engine/objects/gui/components/sound_volumes/sound_volumes.gd" id="8_m22kl"]
 [ext_resource type="PackedScene" uid="uid://mr6kc443mn3f" path="res://game/gui/components/dialogue_advancement/dialogue_advancement.tscn" id="9_et27q"]
-[ext_resource type="Script" uid="uid://dokawsao4qvkh" path="res://addons/popochiu/engine/objects/gui/components/dialogue_advancement/dialogue_advancement.gd" id="10_hqqfv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n1wdd"]
 atlas = ExtResource("6_11bff")
@@ -150,12 +149,9 @@ layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_454o7")
 
-[node name="SoundVolumes" type="GridContainer" parent="Overlay/PanelContainer/VBoxContainer/BodyContainer/RightContainer/VolumeContainer/HBoxContainer" unique_id=798249497 groups=["popochiu_gui_component"] instance=ExtResource("7_s8m2p")]
+[node name="SoundVolumes" parent="Overlay/PanelContainer/VBoxContainer/BodyContainer/RightContainer/VolumeContainer/HBoxContainer" unique_id=798249497 instance=ExtResource("7_s8m2p")]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 theme = ExtResource("1_r3sf3")
-columns = 2
 script = ExtResource("8_m22kl")
 show_master_only = true
 show_labels = false
@@ -174,11 +170,9 @@ layout_mode = 2
 layout_mode = 2
 texture = SubResource("AtlasTexture_gnvye")
 
-[node name="DialogueAdvancement" type="Control" parent="Overlay/PanelContainer/VBoxContainer/BodyContainer/RightContainer/ContinueContainer/HBoxContainer" unique_id=1022903508 groups=["popochiu_gui_component"] instance=ExtResource("9_et27q")]
+[node name="DialogueAdvancement" parent="Overlay/PanelContainer/VBoxContainer/BodyContainer/RightContainer/ContinueContainer/HBoxContainer" unique_id=1022903508 instance=ExtResource("9_et27q")]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("1_r3sf3")
-script = ExtResource("10_hqqfv")
 
 [node name="DialogueSpeedContainer" type="VBoxContainer" parent="Overlay/PanelContainer/VBoxContainer/BodyContainer/RightContainer" unique_id=1446896363]
 layout_mode = 2

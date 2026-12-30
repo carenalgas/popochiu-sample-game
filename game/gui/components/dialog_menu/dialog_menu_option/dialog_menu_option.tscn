@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://bwpk5b2py5mmn"]
+[gd_scene format=3 uid="uid://bwpk5b2py5mmn"]
 
 [ext_resource type="Theme" uid="uid://bdjtkaioq2hln" path="res://game/gui/resources/gui_theme.tres" id="1_wr0kb"]
-[ext_resource type="Script" path="res://game/gui/components/dialog_menu/dialog_menu_option/dialog_menu_option_custom.gd" id="2_hiqm3"]
+[ext_resource type="Script" uid="uid://bun6ufjptbda5" path="res://game/gui/components/dialog_menu/dialog_menu_option/dialog_menu_option_custom.gd" id="2_hiqm3"]
 [ext_resource type="FontFile" uid="uid://dehibxhw6ghki" path="res://game/gui/fonts/monkeyisland_1991.ttf" id="3_j3atq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_un1pr"]
@@ -11,7 +11,7 @@ content_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_we03b"]
 
-[node name="DialogMenuOption" type="PanelContainer"]
+[node name="DialogMenuOption" type="PanelContainer" unique_id=875540495]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 24.0
@@ -21,7 +21,7 @@ theme = ExtResource("1_wr0kb")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_un1pr")
 script = ExtResource("2_hiqm3")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1411562675]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
@@ -29,7 +29,7 @@ text = "A [wave]veeeeeeeeeeeeeery[/wave] long line option that should wrap so de
 fit_content = true
 scroll_active = false
 
-[node name="Handler" type="Button" parent="."]
+[node name="Handler" type="Button" parent="." unique_id=1391955688]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_j3atq")

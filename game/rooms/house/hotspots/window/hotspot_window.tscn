@@ -1,15 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://deygolo3scdfs"]
+[gd_scene format=3 uid="uid://deygolo3scdfs"]
 
-[ext_resource type="Script" path="res://game/rooms/house/hotspots/window/hotspot_window.gd" id="1_ahr2h"]
+[ext_resource type="Script" uid="uid://dv2j6lj8a6pau" path="res://game/rooms/house/hotspots/window/hotspot_window.gd" id="1_ahr2h"]
 
-[node name="Window" type="Area2D"]
+[node name="Window" type="Area2D" unique_id=50212449]
 script = ExtResource("1_ahr2h")
 script_name = "Window"
 description = "Window"
 cursor = 1
-interaction_polygon = PackedVector2Array()
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="InteractionPolygon" type="CollisionPolygon2D" parent="."]
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=796236648]
 visible = false
 modulate = Color(1, 0, 1, 1)
 polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

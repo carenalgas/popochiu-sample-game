@@ -1,7 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://bsrgfh7rxit7t"]
+[gd_scene format=3 uid="uid://bsrgfh7rxit7t"]
 
 [ext_resource type="Theme" uid="uid://bdjtkaioq2hln" path="res://game/gui/resources/gui_theme.tres" id="1_ub4ji"]
-[ext_resource type="Script" path="res://game/gui/components/system_text/system_text_custom.gd" id="2_y1kd2"]
+[ext_resource type="Script" uid="uid://c6l6s2qebcvdp" path="res://game/gui/components/system_text/system_text_custom.gd" id="2_y1kd2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4eue6"]
 content_margin_left = 8.0
@@ -12,7 +12,7 @@ bg_color = Color(0, 0, 0, 0.705882)
 corner_detail = 4
 anti_aliasing = false
 
-[node name="SystemText" type="Control" groups=["popochiu_gui_component"]]
+[node name="SystemText" type="Control" unique_id=186904718 groups=["popochiu_gui_component"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ mouse_filter = 2
 theme = ExtResource("1_ub4ji")
 script = ExtResource("2_y1kd2")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=101917301]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 14
