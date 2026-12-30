@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://boguk5r70laxq"]
+[gd_scene format=3 uid="uid://boguk5r70laxq"]
 
 [ext_resource type="Theme" uid="uid://bdjtkaioq2hln" path="res://game/gui/resources/gui_theme.tres" id="1_pdg47"]
-[ext_resource type="Script" path="res://game/gui/components/hover_text/hover_text_custom.gd" id="2_ortvg"]
+[ext_resource type="Script" uid="uid://ivye4vdehyaw" path="res://game/gui/components/hover_text/hover_text_custom.gd" id="2_ortvg"]
 
-[node name="HoverText" type="Control" groups=["popochiu_gui_component"]]
+[node name="HoverText" type="Control" unique_id=1843604009 groups=["popochiu_gui_component"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,7 +14,7 @@ mouse_filter = 2
 theme = ExtResource("1_pdg47")
 script = ExtResource("2_ortvg")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1739508934]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0

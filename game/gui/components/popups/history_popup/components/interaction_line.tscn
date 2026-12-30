@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bhsxykocm4sxl"]
+[gd_scene format=3 uid="uid://bhsxykocm4sxl"]
 
 [ext_resource type="FontFile" uid="uid://dehibxhw6ghki" path="res://game/gui/fonts/monkeyisland_1991.ttf" id="1_0fbx5"]
 
-[node name="InteractionLine" type="RichTextLabel"]
+[node name="InteractionLine" type="RichTextLabel" unique_id=1998064011]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

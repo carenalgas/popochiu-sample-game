@@ -71,12 +71,15 @@ metadata/_popochiu_aseprite_config_ = {
 [node name="Props" type="Node2D" parent="." unique_id=2003516774]
 
 [node name="Bg" parent="Props" unique_id=541019311 instance=ExtResource("2_cpu42")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 look_at_point = Vector2(-10, -10)
 
 [node name="House" parent="Props" unique_id=2015813529 instance=ExtResource("3_yclh5")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 look_at_point = Vector2(-10, -10)
 
 [node name="Tree" parent="Props" unique_id=330416892 instance=ExtResource("4_3bw4q")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 look_at_point = Vector2(-122.557, 10.7653)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=473535846]
@@ -108,3 +111,4 @@ position = Vector2(178, 100)
 [node name="CharacterGoddiu *" parent="Characters" unique_id=690531616 instance=ExtResource("9_0nud8")]
 position = Vector2(327, 141)
 look_at_point = Vector2(-10, -10)
+metadata/EDITOR_TMP_COPY_OF = "Goddiu"

@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://cvh88160hxh7d"]
+[gd_scene format=3 uid="uid://cvh88160hxh7d"]
 
 [ext_resource type="Theme" uid="uid://bdjtkaioq2hln" path="res://game/gui/resources/gui_theme.tres" id="1_hal0o"]
-[ext_resource type="Script" path="res://game/gui/components/inventory_bar/inventory_bar_custom.gd" id="2_7nq76"]
+[ext_resource type="Script" uid="uid://suvepxlig0yg" path="res://game/gui/components/inventory_bar/inventory_bar_custom.gd" id="2_7nq76"]
 
-[node name="InventoryBar" type="Control" groups=["popochiu_gui_component"]]
+[node name="InventoryBar" type="Control" unique_id=95421723 groups=["popochiu_gui_component"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,14 +14,14 @@ mouse_filter = 2
 theme = ExtResource("1_hal0o")
 script = ExtResource("2_7nq76")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=981905951]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
 offset_right = 36.0
 offset_bottom = 24.0
 
-[node name="Box" type="HBoxContainer" parent="PanelContainer"]
+[node name="Box" type="HBoxContainer" parent="PanelContainer" unique_id=1112817600]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
